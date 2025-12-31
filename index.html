@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For TANIYA 🤍 | Midnight Surprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #fff7fb, #ffd6e9, #f2b6d6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      width: 95%;
+      max-width: 430px;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 26px 22px 32px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1.5s ease;
+    }
+    @keyframes fadeIn { from {opacity:0; transform:scale(0.95);} to {opacity:1;} }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px;
+      text-align: center;
+      margin: 8px 0 4px;
+    }
+    h2 {
+      text-align: center;
+      font-weight: 300;
+      margin: 0 0 12px;
+      opacity: 0.9;
+    }
+    .countdown {
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      color: #ffd6ea;
+      font-weight: 600;
+    }
+    .video {
+      width: 100%;
+      border-radius: 20px;
+      margin: 12px 0 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+    video { width: 100%; display: block; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .gift {
+      text-align: center;
+      padding: 30px 0 20px;
+      animation: fadeIn 1.2s ease;
+    }
+    .gift .box {
+      font-size: 64px;
+      animation: bounce 1.2s infinite;
+    }
+    .gift-text {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+      50% { transform: translateY(-12px); }
+    }
+    .gallery img {
+      width: 100%;
+      height: 70px;
+      border-radius: 14px;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+    .gallery img:hover { transform: scale(1.1); }
+    .message {
+      font-size: 15px;
+      line-height: 1.7;
+      text-align: center;
+      min-height: 90px;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.75;
+    }
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-130vh); opacity: 0; }
+    }
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      display: none;
+    }
+    .popup div {
+      background: linear-gradient(135deg,#ff9acb,#ffd1e8);
+      color: #4a0030;
+      padding: 26px 30px;
+      border-radius: 24px;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      animation: pop 0.6s ease;
+    }
+    @keyframes pop { from {transform:scale(0.6);} to {transform:scale(1);} }
+  </style>
+</head>
+<body>
+  <div class="popup" id="popup"><div>I Love You 💋❤️</div></div>
+
+  <div class="card">
+    <audio id="bgm" src="music.mp3" loop></audio>
+    <div class="hearts" id="hearts"></div>
+
+    <h1 id="title">Waiting for Midnight…</h1>
+    <h2 id="subtitle">For TANIYA 🤍</h2>
+    <div class="countdown" id="countdown">00:00:00</div>
+
+    
+
+    <div class="gift" id="gift">
+  <div class="box">🎁</div>
+  <div class="gift-text">A surprise waiting for you…</div>
+</div>
+
+<div class="gallery" id="gallery" style="display:none;">
+  <img src="dammmmmmm.jpg" />
+  <img src="pfp.jpeg" />
+  <img src="pen.jpg" />
+</div>
+
+    
+
+    <div class="footer">Forever yours 💗</div>
+  </div>
+
+<script>
+  // floating hearts
+  const hearts = document.getElementById('hearts');
+  const emojis = ['❤️','💗','💖','💘','💕','💞'];
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + '%';
+    h.style.animationDuration = (4 + Math.random()*4) + 's';
+    h.style.fontSize = (16 + Math.random()*20) + 'px';
+    hearts.appendChild(h);
+    setTimeout(() => h.remove(), 9000);
+  }, 400);
+
+  
+
+  // countdown + midnight trigger
+  const title = document.getElementById('title');
+  const subtitle = document.getElementById('subtitle');
+  const countdown = document.getElementById('countdown');
+  const music = document.getElementById('bgm');
+  const popup = document.getElementById('popup');
+
+  function updateCountdown() {
+    const now = new Date();
+    const midnight = new Date();
+    midnight.setHours(24,0,0,0);
+    const diff = midnight - now;
+
+    if (diff <= 0) {
+      title.innerText = 'Happy New Year TANIYA 🎆';
+      subtitle.innerText = 'I Love You 🤍';
+      countdown.innerText = '00:00:00';
+      popup.style.display = 'flex';
+      music.play();
+      fireworks();
+      const gift = document.getElementById('gift');
+      gift.style.animation = 'explode 0.9s forwards';
+      setTimeout(()=> gift.style.display='none',800);
+      document.getElementById('gallery').style.display = 'grid';
+      return;
+    }
+    const h = String(Math.floor(diff/3600000)).padStart(2,'0');
+    const m = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    const s = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+    countdown.innerText = `${h}:${m}:${s}`;
+  }
+  setInterval(updateCountdown,1000);
+
+  // fireworks animation
+  function fireworks() {
+    for (let i = 0; i < 220; i++) {
+      const s = document.createElement('div');
+      s.style.position = 'fixed';
+      s.style.left = '50%';
+      s.style.top = '50%';
+      s.style.width = '6px';
+      s.style.height = '6px';
+      s.style.background = `hsl(${Math.random()*360},100%,65%)`;
+      s.style.borderRadius = '50%';
+      s.style.pointerEvents = 'none';
+      s.style.transition = 'transform 1.8s ease-out, opacity 1.8s';
+      document.body.appendChild(s);
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 300 + Math.random() * 500;
+      setTimeout(() => {
+        s.style.transform = `translate(${Math.cos(angle)*radius}px, ${Math.sin(angle)*radius}px)`;
+        s.style.opacity = '0';
+      }, 40);
+      setTimeout(() => s.remove(), 2000);
+    }
+  }
+</script>
+</body>
+</html>
